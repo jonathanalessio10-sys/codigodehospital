@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para An ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    color:white;
+    overflow:hidden;
+    background:black;
+}
+
+/* Pantalla inicial */
+#inicio{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+}
+
+#inicio button{
+    padding:20px 40px;
+    font-size:22px;
+    border:none;
+    border-radius:30px;
+    background:red;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#inicio button:hover{
+    background:white;
+    color:red;
+}
+
+/* Contenido principal */
+#contenido{
+    display:none;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    min-height:100vh;
+    padding-top:40px;
+}
+
+h1{
+    font-size:40px;
+}
+
+.mensaje{
+    font-size:24px;
+    margin-top:20px;
+}
+
+.corazon-grande{
+    font-size:120px;
+    animation: latido 1s infinite;
+    margin-top:40px;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+.cartel{
+    margin-top:20px;
+    font-size:25px;
+    background:white;
+    color:#ff4d6d;
+    display:inline-block;
+    padding:15px 25px;
+    border-radius:20px;
+    box-shadow:0 0 20px pink;
+}
+
+.corazon{
+    position:absolute;
+    color:white;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    from{transform:translateY(100vh); opacity:1;}
+    to{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Pantalla inicial -->
+<div id="inicio">
+    <button onclick="iniciar()">Presiona aquí ❤️</button>
+</div>
+
+<!-- Contenido principal -->
+<div id="contenido">
+    <h1>💖 Feliz Viernes 13 💖</h1>
+    <div class="mensaje">
+        Espero que te guste y que sepas que no serás espectadora ❤️
+    </div>
+
+    <div class="corazon-grande">❤️</div>
+
+    <div class="cartel">Te Quiero Mucho An ❤️</div>
+</div>
+
+<audio id="musica">
+    <source src="micancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function iniciar(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("contenido").style.display="block";
+    document.getElementById("musica").play();
+}
+
+/* Corazones flotando */
+setInterval(function(){
+    let corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
